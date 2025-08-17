@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Favicon for the browser tab -->
+    <link rel="icon" type="image/png" href="https://placehold.co/32x32/f3f4f6/6b7280?text=AQ">
+    <!--
+      The Inter and Playfair Display fonts are loaded from Google Fonts for a clean,
+      professional look. Inter is used for the body text, and Playfair Display
+      is used specifically for the initials.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!--
+      Tailwind CSS is used here for all styling. Its utility-first approach
+      allows for rapid development and ensures the design is fully responsive.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* A simple custom class for the mobile menu to handle its display state. */
+        .mobile-menu.hidden {
+            display: none;
+        }
+
+        /*
+          Custom styling for the initials div. This replaces the placeholder image
+          and allows us to use a custom font.
+        */
+        .profile-initials {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="font-[Inter] text-neutral-800 bg-neutral-50 antialiased">
+
+    <!-- Header Section -->
+    <!-- The header is sticky, ensuring navigation is always accessible. -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo/Name -->
+            <a href="#" class="text-xl font-bold text-neutral-900">Abdulquawiyu</a>
+
+            <!-- Desktop Navigation -->
+            <!-- Navigation links visible on medium screens and up. -->
+            <nav class="hidden md:flex space-x-8 text-neutral-600">
+                <a href="#about" class="hover:text-neutral-900 transition duration-300">About</a>
+                <a href="#projects" class="hover:text-neutral-900 transition duration-300">Projects</a>
+                <a href="#skills" class="hover:text-neutral-900 transition duration-300">Skills</a>
+                <a href="#contact" class="hover:text-neutral-900 transition duration-300">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <!-- The hamburger icon, visible only on smaller screens. -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-neutral-600 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-neutral-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Panel -->
+    <!-- This menu is a full-screen overlay for mobile, toggled by JavaScript. -->
+    <div id="mobile-menu" class="mobile-menu hidden md:hidden fixed inset-0 bg-white z-40 p-6">
+        <div class="flex justify-end">
+            <button id="close-menu-button" class="p-2 rounded-md text-neutral-600 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-neutral-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col items-center space-y-8 mt-12 text-xl text-neutral-800">
+            <a href="#about" class="hover:text-neutral-900 transition duration-300">About</a>
+            <a href="#projects" class="hover:text-neutral-900 transition duration-300">Projects</a>
+            <a href="#skills" class="hover:text-neutral-900 transition duration-300">Skills</a>
+            <a href="#contact" class="hover:text-neutral-900 transition duration-300">Contact</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <!-- This is the primary introduction to the portfolio. -->
+        <section id="hero" class="py-24 md:py-36 text-center">
+            <div class="container mx-auto px-6 max-w-2xl">
+                <!-- Profile Initials -->
+                <div class="profile-initials w-36 h-36 rounded-full mx-auto mb-6 bg-neutral-200 shadow-md flex items-center justify-center border-4 border-neutral-200">
+                    <span class="text-5xl font-bold text-neutral-800">AQ</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-3 text-neutral-900">Abdulquawiyu</h1>
+                <h2 class="text-xl md:text-2xl text-neutral-600 font-medium mb-4">Software Developer</h2>
+                <p class="text-lg text-neutral-500 mb-8">Passionate developer specializing in building modern web applications with a focus on clean design and user experience.</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#contact" class="px-8 py-3 font-semibold rounded-full bg-neutral-200 text-neutral-800 hover:bg-neutral-300 transition duration-300 transform hover:scale-105">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-4xl font-bold text-center text-neutral-900 mb-12">About Me</h2>
+                <div class="mx-auto text-lg leading-relaxed text-neutral-600">
+                    <p class="mb-4">I'm a passionate front-end web developer with a growing skill set in HTML, CSS, and JavaScript. I specialize in building clean, responsive, and user-friendly websites that bring ideas to life, with a focus on creating designs that not only look professional but also deliver smooth user experiences. I'm committed to continuous learning and improvement — every project I work on is a step towards becoming a full-stack developer, and clients can always expect dedication, clear communication, and results that meet their needs.</p>
+                    <p>When I'm not coding, I enjoy exploring new tech trends, improving my design skills, and working on creative side projects. These activities fuel my creativity and help me bring fresh, innovative ideas into my web development projects.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-16 md:py-24 bg-neutral-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-neutral-900 mb-12">My Projects</h2>
+                <!-- Project grid, adapts from 1 column to 2 to 3 based on screen size. -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1 -->
+                   <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-neutral-200">
+    <!-- Project Screenshot Placeholder -->
+    <img class="w-full h-48 object-cover" src="nexuslogin.png" alt="Nexus Login Screenshot">
+    
+    <div class="p-6">
+        <h3 class="text-xl font-semibold mb-2 text-neutral-900">Nexus Login Page</h3>
+        
+        <p class="text-neutral-500 text-sm mb-4">
+            A clean and modern login page built with <strong>HTML</strong>, <strong>CSS</strong>, and a touch of <strong>JavaScript</strong>. 
+            This project showcases responsive design principles and a professional user interface — a great starting point for future full-stack integrations.
+        </p>
+        
+        <div class="flex space-x-4">
+            <!-- Live Demo Link -->
+            <a href="https://nexus-login.vercel.app" target="_blank" 
+               class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-neutral-200 text-neutral-800 hover:text-green-500 transition duration-300">
+                View Demo
+            </a>
+            
+            <!-- GitHub Repo Link -->
+            <a href="https://github.com/aminuayomide/nexus-login" target="_blank" 
+               class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-neutral-200 text-neutral-800 hover:text-green-500 transition duration-300">
+                GitHub
+            </a>
+        </div>
+    </div>
+</div>
+<!-- Project Card 2 -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-neutral-200">
+    <img class="w-full h-48 object-cover" src="nexsussign.png" alt="Nexus Signup Screenshot">
+    <div class="p-6">
+        <h3 class="text-xl font-semibold mb-2 text-neutral-900">Nexus Signup</h3>
+        <p class="text-neutral-500 text-sm mb-4">
+            A signup system built with modern web technologies, featuring authentication, responsive UI, and smooth integration.
+        </p>
+        <div class="flex space-x-4">
+            <a href="https://nexus-signup.vercel.app" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-neutral-200 text-neutral-800 hover:text-green-500 transition duration-300">
+                View Demo
+            </a>
+            <a href="https://github.com/aminuayomide/nexus-signup" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-neutral-200 text-neutral-800 hover:text-green-500 transition duration-300">
+                GitHub
+            </a>
+        </div>
+    </div>
+</div>
+
+           <!-- Project Card 3 -->
+<div class="bg-white rounded-lg shadow-sm overflow-hidden border border-neutral-200">
+    <img class="w-full h-48 object-cover" src="landingpp.png" alt="Nexus Black Landing Page Screenshot">
+    <div class="p-6">
+        <h3 class="text-xl font-semibold mb-2 text-neutral-900">Nexus Black Landing Page</h3>
+        <p class="text-neutral-500 text-sm mb-4">
+            A modern, responsive landing page built with clean UI/UX design principles. Optimized for performance, mobile-first design, and engaging user experience.
+        </p>
+        <div class="flex space-x-4">
+            <!-- Live Demo -->
+            <a href="https://nexus-black-kappa.vercel.app" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-neutral-200 text-neutral-800 hover:text-green-500 transition duration-300">
+                View Demo
+            </a>
+            <!-- GitHub Repo -->
+            <a href="https://github.com/aminuayomide/nexus-black" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-neutral-200 text-neutral-800 hover:text-green-500 transition duration-300">
+                GitHub
+            </a>
+        </div>
+    </div>
+</div>
+
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-neutral-900 mb-12">My Skills</h2>
+                <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-4">
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">HTML5</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">CSS3</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">JavaScript (ES6+)</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">React</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">Vue.js</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">Node.js</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">Python</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">Django</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">PostgreSQL</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">MongoDB</span>
+                    <span class="bg-neutral-200 text-neutral-800 px-4 py-2 rounded-full text-sm hover:text-green-500 transition duration-300">Git & GitHub</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 bg-neutral-50">
+    <div class="container mx-auto px-6 max-w-2xl">
+        <h2 class="text-4xl font-bold text-center text-neutral-900 mb-12">Get in Touch</h2>
+        
+        <div class="text-center mb-8">
+            <p class="text-neutral-700">You can also reach me directly at:</p>
+            <p class="text-neutral-900 font-semibold">Email: amenstech4@gmail.com</p>
+            <p class="text-neutral-900 font-semibold">Phone: +234 9128779654</p>
+        </div>
+
+        <!-- Replace 'yourformid' with the ID you get from Formspree -->
+        <form action="https://formspree.io/f/movlzdoe" method="POST" class="space-y-6">
+            <div>
+                <label for="name" class="block text-sm font-medium text-neutral-700">Name</label>
+                <input type="text" id="name" name="name" required class="mt-1 block w-full px-4 py-2 border border-neutral-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div>
+                <label for="email" class="block text-sm font-medium text-neutral-700">Email</label>
+                <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-2 border border-neutral-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div>
+                <label for="message" class="block text-sm font-medium text-neutral-700">Message</label>
+                <textarea id="message" name="message" rows="4" required class="mt-1 block w-full px-4 py-2 border border-neutral-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500"></textarea>
+            </div>
+            <div>
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 transition duration-300">
+                    Send Message
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white text-center py-6 border-t border-neutral-200">
+        <p class="text-sm text-neutral-500">© 2025 Abdulquawiyu. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = mobileMenu.querySelectorAll('a');
+
+        // Toggle the mobile menu on and off
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close the mobile menu when a navigation link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
